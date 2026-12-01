@@ -1,0 +1,821 @@
+[
+  {
+    "id": "rh-moss-t2i",
+    "engine": "rh",
+    "label": "RH AI · MOSS 文生图",
+    "label_en": "RH AI · MOSS text to image",
+    "task_type": "image-create",
+    "output_kind": "image",
+    "owned": true,
+    "workflow_id": "2125918498735386626",
+    "output_node": "45",
+    "slots": {},
+    "description": "自有 MOSS SFT 直出，单张 PNG。",
+    "description_en": "Saved MOSS SFT workflow, one PNG.",
+    "nodes": [
+      {
+        "node": "12",
+        "field": "value",
+        "input": "prompt"
+      },
+      {
+        "node": "10",
+        "field": "value",
+        "value": 1
+      },
+      {
+        "node": "43",
+        "field": "seed",
+        "input": "seed"
+      },
+      {
+        "node": "42",
+        "field": "width",
+        "input": "aspect_ratio",
+        "values": {
+          "3:4": 768,
+          "4:3": 1024,
+          "1:1": 1024
+        }
+      },
+      {
+        "node": "42",
+        "field": "height",
+        "input": "aspect_ratio",
+        "values": {
+          "3:4": 1024,
+          "4:3": 768,
+          "1:1": 1024
+        }
+      },
+      {
+        "node": "42",
+        "field": "batch_size",
+        "value": 1
+      }
+    ],
+    "controls": {
+      "aspect_ratio": {
+        "label": "画幅",
+        "default": "3:4",
+        "options": [
+          {
+            "value": "3:4",
+            "label": "3:4"
+          },
+          {
+            "value": "4:3",
+            "label": "4:3"
+          },
+          {
+            "value": "1:1",
+            "label": "1:1"
+          }
+        ],
+        "workspace": "ratio"
+      }
+    }
+  },
+  {
+    "id": "rh-qwen-edit",
+    "engine": "rh",
+    "label": "RH AI · Qwen 2.1 图片编辑",
+    "label_en": "RH AI · Qwen 2.1 image edit",
+    "task_type": "image-edit",
+    "output_kind": "image",
+    "owned": true,
+    "workflow_id": "2119041687225229313",
+    "output_node": "531",
+    "slots": {
+      "image": true
+    },
+    "description": "使用一张参考图按提示词编辑。",
+    "description_en": "Edit one reference image with a prompt.",
+    "controls": {
+      "ratio": {
+        "label": "画幅",
+        "default": "1:1",
+        "options": [
+          {
+            "value": "16:9",
+            "label": "16:9"
+          },
+          {
+            "value": "9:16",
+            "label": "9:16"
+          },
+          {
+            "value": "1:1",
+            "label": "1:1"
+          }
+        ],
+        "workspace": "ratio"
+      }
+    },
+    "nodes": [
+      {
+        "node": "550",
+        "field": "value",
+        "input": "prompt"
+      },
+      {
+        "node": "533",
+        "field": "seed",
+        "input": "seed"
+      },
+      {
+        "node": "569",
+        "field": "value",
+        "value": false
+      },
+      {
+        "node": "548",
+        "field": "amount",
+        "value": 1
+      },
+      {
+        "node": "534",
+        "field": "switch",
+        "value": true
+      },
+      {
+        "node": "538",
+        "field": "aspect_ratio",
+        "input": "ratio",
+        "values": {
+          "1:1": "1:1 (Square)",
+          "9:16": "9:16 (Portrait Widescreen)",
+          "16:9": "16:9 (Widescreen)"
+        }
+      },
+      {
+        "node": "538",
+        "field": "megapixels",
+        "value": 1
+      },
+      {
+        "node": "552",
+        "field": "switch",
+        "value": false
+      },
+      {
+        "node": "633",
+        "field": "switch",
+        "value": false
+      },
+      {
+        "node": "545",
+        "field": "value",
+        "value": 1
+      },
+      {
+        "node": "543",
+        "field": "image",
+        "input": "image"
+      }
+    ]
+  },
+  {
+    "id": "rh-image-upscale",
+    "engine": "rh",
+    "label": "RH AI · H3 Image 高清放大",
+    "label_en": "RH AI · H3 Image upscale",
+    "task_type": "image-upscale",
+    "output_kind": "image",
+    "requires_prompt": false,
+    "slots": {
+      "image": true
+    },
+    "description": "以原图为参考进行 H3 Image 高清重绘。按原比例输出，长边可选 2K 或 4K。细节可能变化。",
+    "description_en": "H3 Image regenerates from the input at a 2K or 4K long edge, preserving its aspect ratio. Details can vary.",
+    "owned": true,
+    "workflow_id": "2125895341408362498",
+    "output_node": "9",
+    "controls": {
+      "target_size": {
+        "label": "输出长边",
+        "default": 2048,
+        "options": [
+          {
+            "value": 2048,
+            "label": "2K · 2048 px"
+          },
+          {
+            "value": 4096,
+            "label": "4K · 4096 px"
+          }
+        ]
+      }
+    },
+    "nodes": [
+      {
+        "node": "45",
+        "field": "image",
+        "input": "image"
+      },
+      {
+        "node": "43",
+        "field": "value",
+        "value": "Restore and enhance <Picture 1> at higher resolution. Match the original composition, identity, geometry, colors, text, logos, and lighting as faithfully as possible. Restore authentic texture and refine existing details. Do not add objects, text, borders, or stylistic changes."
+      },
+      {
+        "node": "32",
+        "field": "width",
+        "input": "target_size",
+        "scale_dimension": "width"
+      },
+      {
+        "node": "32",
+        "field": "height",
+        "input": "target_size",
+        "scale_dimension": "height"
+      }
+    ]
+  },
+  {
+    "id": "rh-h3-t2v",
+    "engine": "rh",
+    "label": "RH AI · H3 文生视频",
+    "label_en": "RH AI · H3 text to video",
+    "task_type": "video-create",
+    "output_kind": "video",
+    "owned": true,
+    "workflow_id": "2119038178133200897",
+    "output_node": "31",
+    "slots": {},
+    "min_refs": 0,
+    "controls": {
+      "duration": {
+        "label": "时长（秒）",
+        "default": 5,
+        "options": [
+          {
+            "value": 2,
+            "label": "2"
+          },
+          {
+            "value": 3,
+            "label": "3"
+          },
+          {
+            "value": 4,
+            "label": "4"
+          },
+          {
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "value": 6,
+            "label": "6"
+          },
+          {
+            "value": 7,
+            "label": "7"
+          },
+          {
+            "value": 8,
+            "label": "8"
+          }
+        ],
+        "workspace": "duration"
+      },
+      "ratio": {
+        "label": "画幅",
+        "default": "16:9",
+        "options": [
+          {
+            "value": "16:9",
+            "label": "16:9"
+          },
+          {
+            "value": "9:16",
+            "label": "9:16"
+          },
+          {
+            "value": "1:1",
+            "label": "1:1"
+          }
+        ],
+        "workspace": "ratio"
+      }
+    },
+    "nodes": [
+      {
+        "node": "28",
+        "field": "value",
+        "input": "prompt"
+      },
+      {
+        "node": "294",
+        "field": "prompt",
+        "value": ""
+      },
+      {
+        "node": "328",
+        "field": "prompt",
+        "value": ""
+      },
+      {
+        "node": "355",
+        "field": "prompt",
+        "value": ""
+      },
+      {
+        "node": "7",
+        "field": "value",
+        "input": "duration"
+      },
+      {
+        "node": "26",
+        "field": "aspect_ratio",
+        "input": "ratio",
+        "values": {
+          "1:1": "1:1 (Square)",
+          "9:16": "9:16 (Portrait Widescreen)",
+          "16:9": "16:9 (Widescreen)"
+        }
+      },
+      {
+        "node": "26",
+        "field": "megapixels",
+        "value": 0.2
+      },
+      {
+        "node": "6",
+        "field": "noise_seed",
+        "input": "seed"
+      }
+    ],
+    "description": "自有 MiniMax H3 工作流，预设采用已核对的小样规格。",
+    "description_en": "Saved MiniMax H3 workflow, using the documented test resolution."
+  },
+  {
+    "id": "rh-h3-i2v",
+    "engine": "rh",
+    "label": "RH AI · H3 图生视频",
+    "label_en": "RH AI · H3 image to video",
+    "task_type": "video-create",
+    "output_kind": "video",
+    "owned": true,
+    "workflow_id": "2119038178133200897",
+    "output_node": "31",
+    "slots": {
+      "image": true
+    },
+    "min_refs": 0,
+    "controls": {
+      "duration": {
+        "label": "时长（秒）",
+        "default": 5,
+        "options": [
+          {
+            "value": 2,
+            "label": "2"
+          },
+          {
+            "value": 3,
+            "label": "3"
+          },
+          {
+            "value": 4,
+            "label": "4"
+          },
+          {
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "value": 6,
+            "label": "6"
+          },
+          {
+            "value": 7,
+            "label": "7"
+          },
+          {
+            "value": 8,
+            "label": "8"
+          }
+        ],
+        "workspace": "duration"
+      },
+      "ratio": {
+        "label": "画幅",
+        "default": "16:9",
+        "options": [
+          {
+            "value": "16:9",
+            "label": "16:9"
+          },
+          {
+            "value": "9:16",
+            "label": "9:16"
+          },
+          {
+            "value": "1:1",
+            "label": "1:1"
+          }
+        ],
+        "workspace": "ratio"
+      }
+    },
+    "nodes": [
+      {
+        "node": "28",
+        "field": "value",
+        "input": "prompt"
+      },
+      {
+        "node": "294",
+        "field": "prompt",
+        "input": "image",
+        "upload": "download_url",
+        "fallback": ""
+      },
+      {
+        "node": "328",
+        "field": "prompt",
+        "value": ""
+      },
+      {
+        "node": "355",
+        "field": "prompt",
+        "value": ""
+      },
+      {
+        "node": "7",
+        "field": "value",
+        "input": "duration"
+      },
+      {
+        "node": "26",
+        "field": "aspect_ratio",
+        "input": "ratio",
+        "values": {
+          "1:1": "1:1 (Square)",
+          "9:16": "9:16 (Portrait Widescreen)",
+          "16:9": "16:9 (Widescreen)"
+        }
+      },
+      {
+        "node": "26",
+        "field": "megapixels",
+        "value": 0.2
+      },
+      {
+        "node": "6",
+        "field": "noise_seed",
+        "input": "seed"
+      }
+    ],
+    "description": "自有 MiniMax H3 工作流，预设采用已核对的小样规格。",
+    "description_en": "Saved MiniMax H3 workflow, using the documented test resolution."
+  },
+  {
+    "id": "rh-h3-multi",
+    "engine": "rh",
+    "label": "RH AI · H3 多参视频",
+    "label_en": "RH AI · H3 multimodal video",
+    "task_type": "video-create",
+    "output_kind": "video",
+    "owned": true,
+    "workflow_id": "2119038178133200897",
+    "output_node": "31",
+    "slots": {
+      "image": false,
+      "video": false,
+      "audio": false
+    },
+    "min_refs": 2,
+    "controls": {
+      "duration": {
+        "label": "时长（秒）",
+        "default": 5,
+        "options": [
+          {
+            "value": 2,
+            "label": "2"
+          },
+          {
+            "value": 3,
+            "label": "3"
+          },
+          {
+            "value": 4,
+            "label": "4"
+          },
+          {
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "value": 6,
+            "label": "6"
+          },
+          {
+            "value": 7,
+            "label": "7"
+          },
+          {
+            "value": 8,
+            "label": "8"
+          }
+        ],
+        "workspace": "duration"
+      },
+      "ratio": {
+        "label": "画幅",
+        "default": "16:9",
+        "options": [
+          {
+            "value": "16:9",
+            "label": "16:9"
+          },
+          {
+            "value": "9:16",
+            "label": "9:16"
+          },
+          {
+            "value": "1:1",
+            "label": "1:1"
+          }
+        ],
+        "workspace": "ratio"
+      }
+    },
+    "nodes": [
+      {
+        "node": "28",
+        "field": "value",
+        "input": "prompt"
+      },
+      {
+        "node": "294",
+        "field": "prompt",
+        "input": "image",
+        "upload": "download_url",
+        "fallback": ""
+      },
+      {
+        "node": "328",
+        "field": "prompt",
+        "input": "video",
+        "upload": "download_url",
+        "fallback": ""
+      },
+      {
+        "node": "355",
+        "field": "prompt",
+        "input": "audio",
+        "upload": "download_url",
+        "fallback": ""
+      },
+      {
+        "node": "7",
+        "field": "value",
+        "input": "duration"
+      },
+      {
+        "node": "26",
+        "field": "aspect_ratio",
+        "input": "ratio",
+        "values": {
+          "1:1": "1:1 (Square)",
+          "9:16": "9:16 (Portrait Widescreen)",
+          "16:9": "16:9 (Widescreen)"
+        }
+      },
+      {
+        "node": "26",
+        "field": "megapixels",
+        "value": 0.2
+      },
+      {
+        "node": "6",
+        "field": "noise_seed",
+        "input": "seed"
+      }
+    ],
+    "description": "自有 MiniMax H3 工作流，预设采用已核对的小样规格。",
+    "description_en": "Saved MiniMax H3 workflow, using the documented test resolution."
+  },
+  {
+    "id": "zz-seedream",
+    "engine": "zz",
+    "label": "贞贞 · Seedream 文生图",
+    "label_en": "ZhenZhen · Seedream text to image",
+    "task_type": "image-create",
+    "output_kind": "image",
+    "model": "seedream-v5-flash-t2i",
+    "slots": {},
+    "controls": {
+      "aspect_ratio": {
+        "label": "画幅",
+        "default": "1:1",
+        "options": [
+          {
+            "value": "16:9",
+            "label": "16:9"
+          },
+          {
+            "value": "9:16",
+            "label": "9:16"
+          },
+          {
+            "value": "1:1",
+            "label": "1:1"
+          }
+        ],
+        "workspace": "ratio"
+      }
+    }
+  },
+  {
+    "id": "zz-qwen-edit",
+    "engine": "zz",
+    "label": "贞贞 · Qwen 2.1 图片编辑",
+    "label_en": "ZhenZhen · Qwen 2.1 image editing",
+    "task_type": "image-edit",
+    "output_kind": "image",
+    "model": "qwen-image-2.1-turbo",
+    "slots": {
+      "image": true,
+      "image2": false,
+      "image3": false,
+      "image4": false
+    },
+    "controls": {
+      "aspect_ratio": {
+        "label": "画幅",
+        "default": "1:1",
+        "options": [
+          {
+            "value": "16:9",
+            "label": "16:9"
+          },
+          {
+            "value": "9:16",
+            "label": "9:16"
+          },
+          {
+            "value": "1:1",
+            "label": "1:1"
+          }
+        ],
+        "workspace": "ratio"
+      }
+    }
+  },
+  {
+    "id": "zz-seedance",
+    "engine": "zz",
+    "label": "贞贞 · Seedance 文生视频",
+    "label_en": "ZhenZhen · Seedance text to video",
+    "task_type": "video-create",
+    "output_kind": "video",
+    "model": "seedance-2.0-mini-t2v",
+    "slots": {},
+    "controls": {
+      "aspect_ratio": {
+        "label": "画幅",
+        "default": "16:9",
+        "options": [
+          {
+            "value": "16:9",
+            "label": "16:9"
+          },
+          {
+            "value": "9:16",
+            "label": "9:16"
+          },
+          {
+            "value": "1:1",
+            "label": "1:1"
+          }
+        ],
+        "workspace": "ratio"
+      },
+      "duration": {
+        "label": "时长（秒）",
+        "default": 5,
+        "options": [
+          {
+            "value": 4,
+            "label": "4"
+          },
+          {
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "value": 6,
+            "label": "6"
+          },
+          {
+            "value": 7,
+            "label": "7"
+          },
+          {
+            "value": 8,
+            "label": "8"
+          },
+          {
+            "value": 9,
+            "label": "9"
+          },
+          {
+            "value": 10,
+            "label": "10"
+          },
+          {
+            "value": 12,
+            "label": "12"
+          },
+          {
+            "value": 15,
+            "label": "15"
+          }
+        ],
+        "workspace": "duration"
+      }
+    }
+  },
+  {
+    "id": "zz-seedance-i2v",
+    "engine": "zz",
+    "label": "贞贞 · Seedance 图生视频",
+    "label_en": "ZhenZhen · Seedance image to video",
+    "task_type": "video-create",
+    "output_kind": "video",
+    "model": "seedance-2.0-mini-i2v",
+    "slots": {
+      "image": true,
+      "image2": false
+    },
+    "controls": {
+      "aspect_ratio": {
+        "label": "画幅",
+        "default": "16:9",
+        "options": [
+          {
+            "value": "16:9",
+            "label": "16:9"
+          },
+          {
+            "value": "9:16",
+            "label": "9:16"
+          },
+          {
+            "value": "1:1",
+            "label": "1:1"
+          }
+        ],
+        "workspace": "ratio"
+      },
+      "duration": {
+        "label": "时长（秒）",
+        "default": 5,
+        "options": [
+          {
+            "value": 4,
+            "label": "4"
+          },
+          {
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "value": 6,
+            "label": "6"
+          },
+          {
+            "value": 7,
+            "label": "7"
+          },
+          {
+            "value": 8,
+            "label": "8"
+          },
+          {
+            "value": 9,
+            "label": "9"
+          },
+          {
+            "value": 10,
+            "label": "10"
+          },
+          {
+            "value": 12,
+            "label": "12"
+          },
+          {
+            "value": 15,
+            "label": "15"
+          }
+        ],
+        "workspace": "duration"
+      }
+    }
+  }
+]

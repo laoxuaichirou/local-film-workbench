@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="本机视频处理、素材库、任务与生成引擎。">
+  <link rel="stylesheet" href="/style.css">
+  <title>本地影视工作台</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span data-zh="本地影视工作台" data-en="Local Film Workbench">本地影视工作台</span></a>
+    <nav aria-label="工作台工具">
+      <button type="button" id="engines" data-zh="引擎设置" data-en="Engine settings">引擎设置</button>
+      <button type="button" id="connections">MCP / API</button>
+      <button type="button" id="language" aria-label="Switch language">EN</button>
+    </nav>
+  </header>
+  <main>
+    <div class="lead">
+      <h1 data-zh="开始处理素材" data-en="Work with your media">开始处理素材</h1>
+      <p data-zh="导入素材，选择配方，从任务中查看和下载结果。" data-en="Import media, choose a recipe, then view and download your results.">导入素材，选择配方，从任务中查看和下载结果。</p>
+    </div>
+    <div class="workspace">
+      <section class="panel composer" aria-labelledby="form-title">
+        <h2 id="form-title" data-zh="新建任务" data-en="New task">新建任务</h2>
+        <div class="actions import-actions">
+          <label class="button primary" for="upload" data-zh="添加本地素材" data-en="Add local media">添加本地素材</label>
+          <input id="upload" class="file-input" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,audio/*">
+          <button id="sample" type="button" data-zh="载入测试片" data-en="Load test clip">载入测试片</button>
+        </div>
+        <form id="request-form">
+          <label class="rb-field"><span data-zh="配方" data-en="Recipe">配方</span><select id="recipe" required></select></label>
+          <p id="recipe-note" class="muted"></p>
+          <div id="references" class="fields"></div>
+          <div id="controls" class="fields"></div>
+          <label id="prompt-field" class="rb-field"><span data-zh="提示词" data-en="Prompt">提示词</span><textarea id="prompt" maxlength="6000" rows="4"></textarea></label>
+          <button id="submit" class="primary" type="submit" data-zh="提交任务" data-en="Submit task">提交任务</button>
+        </form>
+        <p id="feedback" class="status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel output" aria-labelledby="preview-title">
+        <div class="output-heading">
+          <h2 id="preview-title" data-zh="素材与结果" data-en="Media and results">素材与结果</h2>
+          <select id="library" aria-label="素材库"></select>
+        </div>
+        <div id="preview" class="preview"></div>
+        <div class="jobs-heading"><h3 data-zh="创作任务" data-en="Tasks">创作任务</h3><button id="refresh" type="button" data-zh="刷新" data-en="Refresh">刷新</button></div>
+        <div id="jobs" class="jobs" aria-live="off"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

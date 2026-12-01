@@ -1,0 +1,25 @@
+name: 测试反馈
+description: 报告安装、素材处理或生成引擎的问题
+title: "[反馈] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 工作台版本和 Windows 版本
+      placeholder: "0.3.7-beta.1 / Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 能用内置测试片复现时请使用内置测试片。
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: 实际结果和预期结果
+      description: 可以贴报错或截图。请移除密钥、私人文件路径和个人素材。
+    validations:
+      required: true
