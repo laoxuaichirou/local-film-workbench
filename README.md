@@ -4,13 +4,16 @@
 
 [下载 Windows 测试版 ZIP](https://github.com/laoxuaichirou/local-film-workbench/releases/download/v0.3.7-beta.1/local-film-workbench-0.3.7-beta.1.zip) · [提交试用反馈](https://github.com/laoxuaichirou/local-film-workbench/issues/new/choose)
 
-## 雨夜球场 · 同一素材的处理结果
+## 操作界面
 
-| 16:9 原片 | 人物抠像 | 9:16 裁切 |
-| :---: | :---: | :---: |
-| <img src="docs/examples/rooftop-original.jpg" alt="雨夜球场的 16:9 原片帧" width="320"> | <img src="docs/examples/rooftop-foreground.jpg" alt="同一帧的人物抠像透明前景" width="320"> | <img src="docs/examples/rooftop-vertical.jpg" alt="同一帧居中裁切后的 9:16 输出" width="102"> |
+在左侧导入素材、选择配方和输出格式，在右侧预览素材、查看任务状态和下载成品。
 
-三张图取自同一测试片的同一时刻。中间是可选 RVM 模型导出的透明 WebM，灰格标示透明区域。右侧是本机裁出的 720 × 1280 视频。测试片由 ImageGen 原创静帧制成。
+![工作台实机界面，左侧导入素材和设置任务，右侧预览视频与下载结果](docs/screenshots/workbench-rooftop.png)
+
+| 引擎设置 | 本机 MCP / API |
+| :---: | :---: |
+| <img src="docs/screenshots/engine-settings.png" alt="引擎设置实机界面，可配置 RunningHub AI、本地 ComfyUI 和贞贞 API" width="335"> | <img src="docs/screenshots/mcp-local-api.png" alt="本机 MCP / API 实机界面，含配置复制按钮和接口列表" width="335"> |
+| 配置生成服务、检查连接和添加模型 | 复制 MCP 客户端配置，查看本机接口 |
 
 ## 快速试用
 
@@ -36,16 +39,18 @@
 
 从顶部「MCP / API」复制客户端配置，查看本机配方、素材和任务接口。
 
-<details>
-<summary>展开查看工作台、引擎设置和 MCP 实机图</summary>
-
-![工作台的人物抠像配方和已完成任务](docs/screenshots/workbench-rooftop.png)
-
-![RunningHub AI、本地 ComfyUI 和贞贞 API 的设置入口](docs/screenshots/engine-settings.png)
-
-![本机 MCP 配置复制按钮和工作台 API 列表](docs/screenshots/mcp-local-api.png)
-
 MCP 截图中的安装路径为示例。
+
+## 效果案例
+
+<details>
+<summary>展开雨夜球场的抠像与竖屏裁切对照</summary>
+
+| 16:9 原片 | 人物抠像 | 9:16 裁切 |
+| :---: | :---: | :---: |
+| <img src="docs/examples/rooftop-original.jpg" alt="雨夜球场的 16:9 原片帧" width="320"> | <img src="docs/examples/rooftop-foreground.jpg" alt="同一帧的人物抠像透明前景" width="320"> | <img src="docs/examples/rooftop-vertical.jpg" alt="同一帧居中裁切后的 9:16 输出" width="102"> |
+
+三张图取自同一测试片的同一时刻。中间是可选 RVM 模型导出的透明 WebM，灰格标示透明区域。右侧是本机裁出的 720 × 1280 视频。测试片由 ImageGen 原创静帧制成。
 
 </details>
 
