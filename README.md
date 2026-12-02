@@ -2,6 +2,14 @@
 
 **0.3.7-beta.1 · Windows**。在自己的电脑上导入素材、处理视频、连接生成引擎，并通过本机 MCP 查询和提交任务。工作台默认打开在 `http://127.0.0.1:19467/`。
 
+[下载 Windows 测试版 ZIP](https://github.com/laoxuaichirou/local-film-workbench/releases/download/v0.3.7-beta.1/local-film-workbench-0.3.7-beta.1.zip) · [提交试用反馈](https://github.com/laoxuaichirou/local-film-workbench/issues/new/choose)
+
+## 界面预览
+
+![工作台已完成 9:16 视频重新构图，可预览和下载](docs/screenshots/workbench-reframe.png)
+
+在实际工作台里导入横屏素材，居中裁切为 720 × 1280。电车画面由 ImageGen 生成，作为此次截图的演示素材。
+
 ## 快速试用
 
 1. 解压后双击 **Start Workbench.cmd**。首次启动需要 [Python 3.11 或更新版本](https://www.python.org/downloads/windows/)及安装依赖所需的网络。依赖安装在当前文件夹的 `.venv`。
@@ -17,10 +25,18 @@
 
 ## 引擎与邀请链接
 
+![引擎设置中的 RunningHub AI、本地 ComfyUI 和贞贞 API 入口](docs/screenshots/engine-settings.png)
+
 - [RunningHub AI 站邀请链接](https://www.runninghub.ai?inviteCode=rh-v1394)
 - [贞贞 API 邀请链接](https://api.seedance.nz/?s=TW7X)
 
 上面两条是维护者的推广链接。已有账号可直接在引擎设置填写自己的 API Key。本机处理功能无需账户、邀请码或 API Key。调用云生成前请确认服务方价格和自己的额度。主动提交云任务时，该次选中的素材和提示词会由配置的引擎处理。
+
+## 本机 MCP 与 API
+
+从顶部「MCP / API」复制客户端配置，查看本机配方、素材和任务接口。截图里的安装路径是示例。
+
+![本机 MCP 配置复制按钮和工作台 API 列表](docs/screenshots/mcp-local-api.png)
 
 ## 可选人物抠像
 
