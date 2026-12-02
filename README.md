@@ -1,18 +1,20 @@
 # 本地影视工作台 · 公开测试版
 
-**0.3.7-beta.1 · Windows**。在自己的电脑上导入素材、处理视频、连接生成引擎，并通过本机 MCP 查询和提交任务。工作台默认打开在 `http://127.0.0.1:19467/`。
+**0.3.7-beta.1 · Windows**。在 Windows 本机处理视频，支持人物抠像、改画幅和补帧，也可以连接自己的图像与视频生成引擎。
 
 [下载 Windows 测试版 ZIP](https://github.com/laoxuaichirou/local-film-workbench/releases/download/v0.3.7-beta.1/local-film-workbench-0.3.7-beta.1.zip) · [提交试用反馈](https://github.com/laoxuaichirou/local-film-workbench/issues/new/choose)
 
-## 界面预览
+## 雨夜球场 · 同一素材的处理结果
 
-![工作台已完成 9:16 视频重新构图，可预览和下载](docs/screenshots/workbench-reframe.png)
+| 16:9 原片 | 人物抠像 | 9:16 裁切 |
+| :---: | :---: | :---: |
+| <img src="docs/examples/rooftop-original.jpg" alt="雨夜球场的 16:9 原片帧" width="320"> | <img src="docs/examples/rooftop-foreground.jpg" alt="同一帧的人物抠像透明前景" width="320"> | <img src="docs/examples/rooftop-vertical.jpg" alt="同一帧居中裁切后的 9:16 输出" width="102"> |
 
-在实际工作台里导入横屏素材，居中裁切为 720 × 1280。电车画面由 ImageGen 生成，作为此次截图的演示素材。
+三张图取自同一测试片的同一时刻。中间是可选 RVM 模型导出的透明 WebM，灰格标示透明区域。右侧是本机裁出的 720 × 1280 视频。测试片由 ImageGen 原创静帧制成。
 
 ## 快速试用
 
-1. 解压后双击 **Start Workbench.cmd**。首次启动需要 [Python 3.11 或更新版本](https://www.python.org/downloads/windows/)及安装依赖所需的网络。依赖安装在当前文件夹的 `.venv`。
+1. 解压后双击 **Start Workbench.cmd**。首次启动需要 [Python 3.11 或更新版本](https://www.python.org/downloads/windows/)及安装依赖所需的网络。依赖安装在当前文件夹的 `.venv`，工作台默认打开在 `http://127.0.0.1:19467/`。
 2. 视频导入和本机处理需要 `ffmpeg.exe` 与 `ffprobe.exe` 可在 PATH 中找到。可从 [FFmpeg 下载页列出的 Windows 构建](https://ffmpeg.org/download.html#build-windows)安装，安装后重开启动窗口。
 3. 点「载入测试片」，保留默认「本机 · 重新构图」，点「提交任务」。任务完成后可预览和下载。也可直接添加本机素材。
 
@@ -25,8 +27,6 @@
 
 ## 引擎与邀请链接
 
-![引擎设置中的 RunningHub AI、本地 ComfyUI 和贞贞 API 入口](docs/screenshots/engine-settings.png)
-
 - [RunningHub AI 站邀请链接](https://www.runninghub.ai?inviteCode=rh-v1394)
 - [贞贞 API 邀请链接](https://api.seedance.nz/?s=TW7X)
 
@@ -34,9 +34,20 @@
 
 ## 本机 MCP 与 API
 
-从顶部「MCP / API」复制客户端配置，查看本机配方、素材和任务接口。截图里的安装路径是示例。
+从顶部「MCP / API」复制客户端配置，查看本机配方、素材和任务接口。
+
+<details>
+<summary>展开查看工作台、引擎设置和 MCP 实机图</summary>
+
+![工作台的人物抠像配方和已完成任务](docs/screenshots/workbench-rooftop.png)
+
+![RunningHub AI、本地 ComfyUI 和贞贞 API 的设置入口](docs/screenshots/engine-settings.png)
 
 ![本机 MCP 配置复制按钮和工作台 API 列表](docs/screenshots/mcp-local-api.png)
+
+MCP 截图中的安装路径为示例。
+
+</details>
 
 ## 可选人物抠像
 
